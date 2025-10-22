@@ -1,0 +1,79 @@
+Phishing Email Analysis Report — Task 2 (Elevate Labs)
+
+Sample source: Hook Security — Microsoft phishing example. :contentReference[oaicite:8]{index=8}
+---
+
+ 1. Email sample
+- **Where it came from:** Hook Security example page: https://www.hooksecurity.co/phishing-examples/microsoft-phishing-example. :contentReference[oaicite:9]{index=9}  
+- **Saved copy:** `email_body.txt` (save the email text / screenshot from the page).  
+- **Note:** The Hook Security page is a phishing template (not a real received email), so full SMTP headers are not available on the web demo. If you analyze a real phishing message later, include `email_headers.txt`.
+
+---
+
+ 2. Quick verdict
+**Verdict:** This sample is a phishing template impersonating Microsoft — it uses fake branding and a call-to-action that would capture credentials or deliver malware. (Source: Hook Security example). :contentReference[oaicite:10]{index=10}
+
+---
+
+3. Evidence collected 
+- `email_body.txt` — exact text copied from the Hook Security example.  
+- `screenshot_email.png` — screenshot of the example as shown on Hook Security.  
+---
+
+4. Body/content analysis 
+What to check in the email body:
+- Urgent language (e.g., “verify now”, “account suspended”)  
+- Generic greeting (e.g., “Dear user” vs your real name)  
+- Grammar and spelling mistakes  
+- Mismatched logos or low-quality images  
+- Buttons that point to domains that are not the official company site
+
+Findings (example using the Hook Security sample):
+- The message mimics Microsoft branding and asks the user to click a button to “verify” or “view” a file. :contentReference[oaicite:12]{index=12}  
+- Tone: urgent — encourages immediate action (classic social engineering).  
+- Visible link text may claim to be a Microsoft link but hover shows a different domain (see `screenshot_hover.png`). **Do not click links** — use VirusTotal. :contentReference[oaicite:13]{index=13}
+
+> Replace the above with exact phrases and screenshots you copied from the Hook Security page.
+
+---
+ 5. Safe link & URL analysis 
+**1. Copy the link target safely** (do not click it). On desktop hover over the link and screenshot the real URL. On mobile long-press the link to preview the URL.  
+**2. Paste the real URL into VirusTotal (URL tab) and click scan / search.** :contentReference[oaicite:14]{index=14}
+
+---
+
+ 6. Header analysis
+If you have the real email (in Gmail, Outlook, etc.), get the full headers and paste them into `email_headers.txt`. Use MXToolbox or Google Admin Toolbox to analyze headers. Steps to get headers in Gmail: open message → More (3 dots) → Show original → copy. :contentReference[oaicite:15]{index=15}
+
+What to check in headers:
+- SPF / DKIM / DMARC results — did authentication pass?  
+- Received: chain of mail servers — look for unexpected hops or foreign IPs.  
+- Return-Path vs From: is reply-to from a different domain?  
+- Message-ID domain — does it match sender domain?
+
+Example header findings
+- SPF: `Fail` (evidence: `<paste analyzer output>`). :contentReference[oaicite:16]{index=16}  
+- DKIM: `None` or `Fail` (evidence: `<paste analyzer output>`).  
+- DMARC: `Fail` or `None` (evidence: `<paste analyzer output>`).
+
+---
+
+ 8. Risk assessment
+If a user clicks the link and enters credentials or downloads attachments:
+- Attackers can take over account(s), send more phishing, or access private data.  
+- Attachments may contain malware (ransomware/keyloggers).  
+- Business risk: compromised corporate accounts, data leaks, financial loss.
+
+---
+
+ 9. Recommendations 
+1. **Do not click** links or open attachments.  
+2. **Report** the email to your admin/IT/security team.  
+3. **Block sender** and mark as phishing.  
+4. **If credentials were entered:** change password immediately and enable MFA.  
+5. **Train users** to verify sender domains, check headers, and scan links via VirusTotal. :contentReference[oaicite:20]{index=20}
+
+---
+ COMPLETED BY  : AFIF MOIN
+ INTERNSHIP BATCH FROM : OCTOBER 20
+ TASK :2
